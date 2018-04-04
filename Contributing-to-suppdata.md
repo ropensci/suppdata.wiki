@@ -54,16 +54,37 @@ cr_works("10.1111/j.1461-0248.2009.01307.x")$data$member
 
 ...that number is your publisher's code. Modify the first `switch` statement in `suppdata.func` in (`utils.R`)[https://github.com/willpearse/suppdata/blob/master/R/utils.R] to add your journal's number (as a character string) and then match it with the name of your download function. If that sounds complicated, once you open the function it will become obvious.
 
-Next, modify the second (and last) `switch` in the same function to work if your publisher is known by name. This should match onto your 
+Next, modify the second (and last) `switch` in the same function to work if your publisher is known by name. This should match onto your function's name. So, for example, if your publishing company were called _Pearse Publishing_, and you'd called your function `.suppdata.pearse`, then you would add an entry like:
+
+```{R}
+"pearse" = .suppdata.pearse
+```
+
+Please remember that `case` statements are separated by commas; add a comma to the previous entry to keep the code syntactically correct!
 
 ## (3) Modify the documentation for `suppdata` so the user knows what you've done
 
+Modify the `roxygen` documentation (here)[https://github.com/willpearse/suppdata/blob/master/R/suppdata.R#L17] and (here)[https://github.com/willpearse/suppdata/blob/master/man-roxygen/suppdata.R#L27] to give the user information about what your function expects (`numeric` vs. `character` SI information). Re-build the documentation when you're done by running something like:
+
+```{R}
+library(roxygen2)
+roxygenize("path/to/suppdata")
+```
+
+...if you're an RStudio person there's a button for this I think. If you're an emacs person like me, there are several and you probably have a strong opinion about which is best :p
+
 ## (4) Write a brief unit test checking your function works
 
+Add something (to `tests/testthat/test-all.r`)[https://github.com/willpearse/suppdata/blob/master/tests/testthat/test-all.r] to give me something to check that your package works for you, at least! :D
 
 ## (5) Submit a pull request
 
+Commit your changes, then make a pull request to the `master` branch of `suppdata`. If you need help figuring out how to do that, (take a look at this website)[https://help.github.com/articles/creating-a-pull-request/].
 
-## History of the package
+## (optional) Bask in glory
+
+Thank you for helping make `suppdata` better!!!
+
+## (side-note) History of the package
 
 I always think a little history is useful when contributing to a package, so let me tell you how the code here came to be. Originally, this package was called `grabr` (this repo is the same repo, the name alone changed), which was then merged into [`fulltext`](https://github.com/ropensci/fulltext/). At that time, the structure was changed to match that of `fulltext`, but this code was then pulled back _out_ of `fulltext`. So if you ever find yourself wondering "why does it do that?", the answer is probably "because `fulltext` does".
