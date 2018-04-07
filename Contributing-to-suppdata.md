@@ -30,7 +30,7 @@ save.name <- .save.name(doi, save.name, si)
 
 Note the name of the section (`#Argument handling`), and how we're making sure the user gives us a supplement number if we need that, or using `is.character` if we're expecting some `character SI info`. We have a few internal functions that should make your life easier (...well, they should...); `.tmp.dir` will make a temporary directory to save files out to for you, and `.save.name` will generate a sensible name to save files out to as well. It's quite important that you use those functions, since they make the `cache` behaviour of the package work.
 
-Next comes the hard work, where you get the data out of the publisher's website. (This is a lot of regular expression kung-foo)[https://xkcd.com/208/]; you may find the functions `.grep.url`, `.grep.text`, `.url.redir`, and all the other functions in (`utils.R`)[https://github.com/willpearse/suppdata/blob/master/R/utils.R] useful. Please do have a poke around in there, and feel free to add any functions you think are missing (using the `.name.function.` convention for non-user-facing functions). If there's something you think would be useful to have, and you don't know how to write it, then just make an issue, tag me (@willpearse), and I'll see what I can do.
+Next comes the hard work, where you get the data out of the publisher's website. [This is a lot of regular expression kung-foo](https://xkcd.com/208/); you may find the functions `.grep.url`, `.grep.text`, `.url.redir`, and all the other functions in [`utils.R`](https://github.com/willpearse/suppdata/blob/master/R/utils.R) useful. Please do have a poke around in there, and feel free to add any functions you think are missing (using the `.name.function.` convention for non-user-facing functions). If there's something you think would be useful to have, and you don't know how to write it, then just make an issue, tag me (@willpearse), and I'll see what I can do.
 
 Finally, you need to return to the user a location of the file they want. Something like:
 
@@ -41,9 +41,9 @@ return(.download(url, dir, save.name, cache))
 
 ...should suffice. Notice how we're using `R`'s `file.path` to make a sensible path on all distributions, and we're using the internal `.download` to download the gile, and so guaranteeing that we'll obey all the `cache` instructions etc. We're also ensuring that the user will get sensible filename information ("oooh, this looks like a .csv file") as an attribute by using `.download`.
 
-Save your function in (`journals.R`)[https://github.com/willpearse/suppdata/blob/master/R/journals.R]. There are plenty of examples in there if you get stuck. There is also a list of functions to be written sitting in the issues section on GitHub.
+Save your function in [`journals.R`](https://github.com/willpearse/suppdata/blob/master/R/journals.R). There are plenty of examples in there if you get stuck. There is also a list of functions to be written sitting in the issues section on GitHub.
 
-There is a 'hit list' of publishers that it would be great to write wrappers for up in the issues page - (click this link to see it)[https://github.com/willpearse/suppdata/issues/2].
+There is a 'hit list' of publishers that it would be great to write wrappers for up in the issues page - [click this link to see it](https://github.com/willpearse/suppdata/issues/2).
 
 ## (2) Modify the DOI lookup function so it knows about your download function
 
@@ -54,7 +54,7 @@ library(rcrossref)
 cr_works("10.1111/j.1461-0248.2009.01307.x")$data$member
 ```
 
-...that number is your publisher's code. Modify the first `switch` statement in `suppdata.func` in (`utils.R`)[https://github.com/willpearse/suppdata/blob/master/R/utils.R] to add your journal's number (as a character string) and then match it with the name of your download function. If that sounds complicated, once you open the function it will become obvious.
+...that number is your publisher's code. Modify the first `switch` statement in `suppdata.func` in [`utils.R`](https://github.com/willpearse/suppdata/blob/master/R/utils.R) to add your journal's number (as a character string) and then match it with the name of your download function. If that sounds complicated, once you open the function it will become obvious.
 
 Next, modify the second (and last) `switch` in the same function to work if your publisher is known by name. This should match onto your function's name. So, for example, if your publishing company were called _Pearse Publishing_, and you'd called your function `.suppdata.pearse`, then you would add an entry like:
 
@@ -66,7 +66,7 @@ Please remember that `case` statements are separated by commas; add a comma to t
 
 ## (3) Modify the documentation for `suppdata` so the user knows what you've done
 
-Modify the `roxygen` documentation (here)[https://github.com/willpearse/suppdata/blob/master/R/suppdata.R#L17] and (here)[https://github.com/willpearse/suppdata/blob/master/man-roxygen/suppdata.R#L27] to give the user information about what your function expects (`numeric` vs. `character` SI information). Re-build the documentation when you're done by running something like:
+Modify the `roxygen` documentation [here](https://github.com/willpearse/suppdata/blob/master/R/suppdata.R#L17) and [here](https://github.com/willpearse/suppdata/blob/master/man-roxygen/suppdata.R#L27) to give the user information about what your function expects (`numeric` vs. `character` SI information). Re-build the documentation when you're done by running something like:
 
 ```{R}
 library(roxygen2)
@@ -77,11 +77,11 @@ roxygenize("path/to/suppdata")
 
 ## (4) Write a brief unit test checking your function works
 
-Add something (to `tests/testthat/test-all.r`)[https://github.com/willpearse/suppdata/blob/master/tests/testthat/test-all.r] to give me something to check that your package works for you, at least! :D
+Add something [to `tests/testthat/test-all.r`](https://github.com/willpearse/suppdata/blob/master/tests/testthat/test-all.r) to give me something to check that your package works for you, at least! :D
 
 ## (5) Submit a pull request
 
-Commit your changes, then make a pull request to the `master` branch of `suppdata`. If you need help figuring out how to do that, (take a look at this website)[https://help.github.com/articles/creating-a-pull-request/].
+Commit your changes, then make a pull request to the `master` branch of `suppdata`. If you need help figuring out how to do that, [take a look at this website](https://help.github.com/articles/creating-a-pull-request/).
 
 ## (optional) Bask in glory
 
