@@ -43,6 +43,8 @@ return(.download(url, dir, save.name, cache))
 
 Save your function in (`journals.R`)[https://github.com/willpearse/suppdata/blob/master/R/journals.R]. There are plenty of examples in there if you get stuck. There is also a list of functions to be written sitting in the issues section on GitHub.
 
+There is a 'hit list' of publishers that it would be great to write wrappers for up in the issues page - (click this link to see it)[https://github.com/willpearse/suppdata/issues/2].
+
 ## (2) Modify the DOI lookup function so it knows about your download function
 
 We're nearly there now, I promise! `suppdata` uses `rcrossref` to look up articles' publishers, so to hook your download function into the package you're going to have to figure out your journal's code. Take a paper's DOI that you know works, and run the following on it (replacing the DOI below with the DOI you're checking):
